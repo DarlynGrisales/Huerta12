@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio · EcoHuertos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-pagina="inicio">
+
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+    <header class="topbar">
+        <a href="index.html" class="marca">
+            <span class="marca-icono" aria-hidden="true">🌿</span>
+            <span class="marca-texto">EcoHuertos</span>
+        </a>
+
+        <div class="auth-invitado" id="auth-invitado">
+            <button class="btn btn-fantasma" id="btn-abrir-login">Iniciar sesión</button>
+            <button class="btn btn-relleno" id="btn-abrir-registro">Registrarse</button>
+        </div>
+
+        <div class="auth-usuario oculto" id="auth-usuario">
+            <span class="saludo">Hola, <strong id="nombre-usuario">vecina</strong> <span class="insignia-rol oculto" id="rol-usuario"></span></span>
+            <button class="btn btn-fantasma" id="btn-salir">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <main id="contenido-principal" tabindex="-1">
+        <section class="vista vista-activa">
+
+            <div class="hero">
+                <div class="hero-texto">
+                    <p class="hero-eyebrow">Agricultura urbana en red</p>
+                    <h1>Cultivar en comunidad, cosechar en red.</h1>
+                    <p class="hero-parrafo">
+                        EcoHuertos es una aplicación web que conecta a vecinos, colectivos y
+                        organizaciones comunitarias interesadas en la agricultura urbana. La
+                        plataforma permite registrar y gestionar huertas comunitarias,
+                        coordinar labores de siembra y cosecha entre varios usuarios, y
+                        centralizar el conocimiento agrícola de la comunidad a través de un
+                        foro y una biblioteca de guías.
+                    </p>
+                    <div class="hero-acciones">
+                        <a href="huertas.html" class="btn btn-relleno btn-grande">Registra tu huerta</a>
+                        <a href="#seccion-problema" class="btn btn-texto">¿Qué problema resuelve?</a>
+                    </div>
+                </div>
+
+                <div class="hero-imagen">
+                    <img
+                        src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+                        alt="Plántulas verdes brotando de la tierra en una huerta urbana comunitaria"
+                        width="1200" height="360">
+                </div>
+            </div>
+
+            <section id="seccion-problema" class="franja">
+                <h2>El problema que resolvemos</h2>
+                <p>
+                    Hoy, quienes cultivan huertas urbanas se organizan de forma dispersa:
+                    por chats informales o de manera presencial. Eso dificulta el
+                    seguimiento de actividades, la planificación de cultivos y el
+                    crecimiento de la red de huertas. EcoHuertos centraliza esa
+                    coordinación en un solo lugar.
+                </p>
+            </section>
+
+            <section class="franja">
+                <h2>Pensado para</h2>
+                <div class="tarjetas-publico">
+                    <article class="tarjeta">
+                        <span class="tarjeta-icono" aria-hidden="true">🏡</span>
+                        <h3>Vecinos y familias</h3>
+                        <p>Con o sin experiencia previa en agricultura urbana.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <span class="tarjeta-icono" aria-hidden="true">🤝</span>
+                        <h3>Colectivos y JAC</h3>
+                        <p>Juntas de acción comunal que administran huertas colectivas.</p>
+                    </article>
+                    <article class="tarjeta">
+                        <span class="tarjeta-icono" aria-hidden="true">🎓</span>
+                        <h3>Instituciones</h3>
+                        <p>Centros educativos y ambientales que promueven huertas urbanas.</p>
+                    </article>
+                </div>
+            </section>
+
+        </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Navegación principal">
+        <a class="tab tab-activa" href="index.html" aria-current="page">
+            <span class="tab-icono" aria-hidden="true">🏠</span><span>Inicio</span>
+        </a>
+        <a class="tab" href="calendario.html">
+            <span class="tab-icono" aria-hidden="true">📅</span><span>Calendario</span>
+        </a>
+        <a class="tab" href="huertas.html">
+            <span class="tab-icono" aria-hidden="true">🌱</span><span>Huertas</span>
+        </a>
+        <a class="tab" href="foro.html">
+            <span class="tab-icono" aria-hidden="true">💬</span><span>Foro</span>
+        </a>
+        <a class="tab" href="nosotros.html">
+            <span class="tab-icono" aria-hidden="true">🌻</span><span>Nosotros</span>
+        </a>
+        <a class="tab oculto" href="mi-proyecto.html" id="tab-proyecto" data-permiso="perfil:ver">
+            <span class="tab-icono" aria-hidden="true">📁</span><span>Mi Proyecto</span>
+        </a>
+    </nav>
+
+    <div class="modal-fondo oculto" id="modal-login">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-login">
+            <button class="modal-cerrar" data-cerrar="modal-login" aria-label="Cerrar ventana de inicio de sesión">✕</button>
+            <h2 id="titulo-login">Iniciar sesión</h2>
+            <form id="form-login" novalidate>
+                <div class="campo">
+                    <label for="login-identificador">Usuario o correo <span class="req">(obligatorio)</span></label>
+                    <input type="text" id="login-identificador" required autocomplete="username">
+                </div>
+                <div class="campo">
+                    <label for="login-clave">Contraseña <span class="req">(obligatorio)</span></label>
+                    <input type="password" id="login-clave" required autocomplete="current-password">
+                </div>
+                <p class="form-error oculto" id="error-login" role="alert"></p>
+                <button type="submit" class="btn btn-relleno">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-fondo oculto" id="modal-registro">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-registro">
+            <button class="modal-cerrar" data-cerrar="modal-registro" aria-label="Cerrar ventana de registro">✕</button>
+            <h2 id="titulo-registro">Crear cuenta</h2>
+            <form id="form-registro" novalidate>
+                <div class="campo">
+                    <label for="registro-nombres">Nombres <span class="req">(obligatorio)</span></label>
+                    <input type="text" id="registro-nombres" required maxlength="60" autocomplete="given-name">
+                </div>
+                <div class="campo">
+                    <label for="registro-apellidos">Apellidos <span class="req">(obligatorio)</span></label>
+                    <input type="text" id="registro-apellidos" required maxlength="60" autocomplete="family-name">
+                </div>
+                <div class="campo">
+                    <label for="registro-usuario">Nombre de usuario <span class="req">(obligatorio)</span></label>
+                    <input type="text" id="registro-usuario" required maxlength="30" autocapitalize="none" spellcheck="false" autocomplete="username" aria-describedby="ayuda-usuario">
+                    <span class="ayuda" id="ayuda-usuario">3 a 30 caracteres: letras, números, punto, guion y guion bajo.</span>
+                </div>
+                <div class="campo">
+                    <label for="registro-correo">Correo <span class="req">(obligatorio)</span></label>
+                    <input type="email" id="registro-correo" required maxlength="254" autocomplete="email">
+                </div>
+                <div class="campo">
+                    <label for="registro-clave">Contraseña <span class="req">(obligatorio)</span></label>
+                    <input type="password" id="registro-clave" required maxlength="72" autocomplete="new-password" aria-describedby="ayuda-clave">
+                    <span class="ayuda" id="ayuda-clave">Entre 8 y 72 caracteres, con letras y números.</span>
+                </div>
+                <p class="form-error oculto" id="error-registro" role="alert"></p>
+                <button type="submit" class="btn btn-relleno">Crear cuenta</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="solo-lectores" id="aviso-estado" role="status" aria-live="polite"></div>
+
+    <footer class="site-footer">
+    <p>EcoHuertos y Asociados · © 2026</p>
+    <details style="max-width: 720px; margin: 0.8rem auto 0 auto; text-align: left;">
+        <summary style="cursor: pointer; font-weight: 600;">📜 Términos y Condiciones de Uso</summary>
+        <div style="margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.5;">
+            <p><strong>1. Propósito Comunitario:</strong> EcoHuertos es una plataforma educativa e informativa orientada a promover la agricultura urbana sostenible y el intercambio de saberes.</p>
+            <p><strong>2. Normas del Foro:</strong> Cada participante es responsable de sus publicaciones. No se permite lenguaje ofensivo, spam comercial ni recomendaciones que promuevan el uso de agroquímicos tóxicos en entornos domésticos.</p>
+            <p><strong>3. Contenido Colaborativo:</strong> Las experiencias, guías y registros de huertas compartidos en la plataforma son de consulta libre para el aprendizaje colectivo de la comunidad.</p>
+            <p><strong>4. Uso de Datos:</strong> Los nombres o alias registrados se utilizan exclusivamente para identificar la autoría de las huertas, hilos y respuestas dentro del sitio.</p>
+        </div>
+    </details>
+</footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
